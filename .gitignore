@@ -1,0 +1,59 @@
+# ============================================================
+# Dependencias
+# ============================================================
+node_modules/
+vendor/
+backend/composer.phar
+
+# ============================================================
+# Build / artefactos generados
+# ============================================================
+frontend/.next/
+frontend/out/
+frontend/*.tsbuildinfo
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/capacitor-cordova-android-plugins/
+frontend/android/app/src/main/assets/public/
+frontend/android/app/src/main/assets/capacitor.config.json
+frontend/android/app/src/main/assets/capacitor.plugins.json
+frontend/android/app/src/main/res/xml/config.xml
+frontend/android/local.properties
+
+# ============================================================
+# Entorno / secretos
+# ============================================================
+.env
+.env.local
+.env.*.local
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env.local
+!frontend/.env.example
+
+# ============================================================
+# Bases de datos locales
+# ============================================================
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+backend/database/database.sqlite
+
+# ============================================================
+# Logs
+# ============================================================
+*.log
+backend/storage/logs/*.log
+
+# ============================================================
+# Sistema / editores
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo

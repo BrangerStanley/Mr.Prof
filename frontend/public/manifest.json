@@ -1,0 +1,19 @@
+{
+  "name": "Mr.Prof - Gestión Académica",
+  "short_name": "Mr.Prof",
+  "description": "Sistema de gestión académica: periodos, materias, alumnos, notas, asistencias y expedientes documentales.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef4f8",
+  "theme_color": "#2c5f7c",
+  "lang": "es",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

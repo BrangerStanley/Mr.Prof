@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Paletas de tema ("Clean Academic")
+   Cada tema define variables RGB para que Tailwind pueda aplicar
+   opacidad. El modo oscuro se activa con la clase .dark en <html>.
+   ============================================================ */
+
+/* Celeste Académico (por defecto) */
+:root,
+[data-theme='celeste'] {
+  --c-bg: 238 244 248;
+  --c-surface: 255 255 255;
+  --c-surface2: 241 246 249;
+  --c-border: 215 227 236;
+  --c-text: 30 58 76;
+  --c-muted: 107 130 153;
+  --c-primary: 44 95 124;
+  --c-primary-fg: 255 255 255;
+  --c-primary-soft: 184 212 224;
+  --c-success: 47 133 90;
+  --c-success-soft: 217 240 227;
+  --c-danger: 197 48 48;
+  --c-danger-soft: 253 226 226;
+}
+
+.dark[data-theme='celeste'] {
+  --c-bg: 15 23 32;
+  --c-surface: 23 34 45;
+  --c-surface2: 30 43 56;
+  --c-border: 42 59 74;
+  --c-text: 230 238 245;
+  --c-muted: 143 164 181;
+  --c-primary: 74 143 181;
+  --c-primary-fg: 255 255 255;
+  --c-primary-soft: 36 56 74;
+  --c-success: 72 187 120;
+  --c-success-soft: 28 58 44;
+  --c-danger: 245 101 101;
+  --c-danger-soft: 74 35 35;
+}
+
+/* Océano Profundo */
+[data-theme='oceano'] {
+  --c-bg: 230 241 247;
+  --c-surface: 255 255 255;
+  --c-surface2: 233 243 249;
+  --c-border: 197 216 230;
+  --c-text: 18 45 64;
+  --c-muted: 90 116 138;
+  --c-primary: 15 76 117;
+  --c-primary-fg: 255 255 255;
+  --c-primary-soft: 174 210 231;
+  --c-success: 34 130 100;
+  --c-success-soft: 210 240 231;
+  --c-danger: 190 52 61;
+  --c-danger-soft: 250 224 226;
+}
+
+.dark[data-theme='oceano'] {
+  --c-bg: 8 20 30;
+  --c-surface: 14 32 45;
+  --c-surface2: 20 42 58;
+  --c-border: 32 58 76;
+  --c-text: 220 235 245;
+  --c-muted: 130 158 178;
+  --c-primary: 66 165 214;
+  --c-primary-fg: 255 255 255;
+  --c-primary-soft: 22 54 74;
+  --c-success: 64 196 140;
+  --c-success-soft: 20 56 46;
+  --c-danger: 240 110 110;
+  --c-danger-soft: 70 33 36;
+}
+
+/* Bosque */
+[data-theme='bosque'] {
+  --c-bg: 236 243 236;
+  --c-surface: 255 255 255;
+  --c-surface2: 240 247 240;
+  --c-border: 209 226 209;
+  --c-text: 31 56 41;
+  --c-muted: 104 128 110;
+  --c-primary: 44 95 58;
+  --c-primary-fg: 255 255 255;
+  --c-primary-soft: 190 220 191;
+  --c-success: 47 133 90;
+  --c-success-soft: 217 240 227;
+  --c-danger: 197 48 48;
+  --c-danger-soft: 253 226 226;
+}
+
+.dark[data-theme='bosque'] {
+  --c-bg: 16 26 20;
+  --c-surface: 24 38 29;
+  --c-surface2: 31 48 37;
+  --c-border: 45 66 51;
+  --c-text: 228 240 230;
+  --c-muted: 140 164 145;
+  --c-primary: 92 176 118;
+  --c-primary-fg: 255 255 255;
+  --c-primary-soft: 33 58 41;
+  --c-success: 72 187 120;
+  --c-success-soft: 26 55 42;
+  --c-danger: 240 110 110;
+  --c-danger-soft: 66 34 34;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg text-text antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  * {
+    @apply border-border;
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+  button,
+  a,
+  [role='button'] {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  .btn,
+  select,
+  input[type='checkbox'],
+  input[type='radio'] {
+    touch-action: manipulation;
+  }
+
+  /* Las celdas de notas no muestran las flechas del input numérico:
+     en pantallas pequeñas estorban y provocan cambios accidentales. */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+/* En pantallas táctiles, 16px evita el zoom automático de iOS y mejora la lectura. */
+@media (max-width: 640px) {
+  .input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* ============================================================
+   Componentes reutilizables
+   ============================================================ */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-surface shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary text-primary-fg hover:opacity-90;
+  }
+  .btn-outline {
+    @apply border border-border bg-surface text-text hover:bg-surface2;
+  }
+  .btn-ghost {
+    @apply text-text hover:bg-surface2;
+  }
+  .btn-danger {
+    @apply bg-danger text-white hover:opacity-90;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-text outline-none transition placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-text;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .badge-success {
+    @apply bg-success-soft text-success;
+  }
+  .badge-danger {
+    @apply bg-danger-soft text-danger;
+  }
+  .badge-warning {
+    @apply bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-400;
+  }
+  .badge-info {
+    @apply bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-400;
+  }
+  .badge-neutral {
+    @apply bg-surface2 text-muted;
+  }
+
+  .num {
+    @apply font-mono tabular-nums;
+  }
+
+  .section-title {
+    @apply text-lg font-bold text-text;
+  }
+}
+
+/* Barra de scroll sutil */
+@layer utilities {
+  .scroll-slim::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+  }
+  .scroll-slim::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+  .scroll-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Muesca/notch y gesture bar (viewport-fit=cover) */
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
