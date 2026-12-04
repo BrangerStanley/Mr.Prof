@@ -2,6 +2,7 @@
   "name": "mr-prof/backend",
   "type": "project",
   "description": "API RESTful del Sistema de Gestión Académica Mr. Prof",
+  "license": "MIT",
   "require": {
     "php": "^8.2",
     "barryvdh/laravel-dompdf": "^3.1",

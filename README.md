@@ -106,3 +106,12 @@ También puedes forzar la generación con `php artisan backups:run --force`.
 - **RF-12** Estudiantes: solo nombre obligatorio, cédula opcional
 - **RF-13** Seguridad: editar perfil, cambiar contraseña, cerrar todas las sesiones
 - **RF-14** Respaldos: descarga manual (JSON), historial y respaldo automático (diario/semanal/mensual), guardado en el servidor (local) y descargable desde la web
+
+## CI
+
+Cada push a `main` ejecuta `.github/workflows/ci.yml`: los tests de Laravel (PHP 8.2/8.3) y el build de Next.js (incluye type-check).
+
+## Licencia
+
+[MIT](LICENSE). Construido sobre [Laravel](https://laravel.com) (MIT) y [Next.js](https://nextjs.org).
+
